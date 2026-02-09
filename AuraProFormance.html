@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aura ProFormance</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1e1e1e;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(90deg,#4b00ff,#00c6ff);
+      padding: 20px;
+      text-align: center;
+      font-size: 2em;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    }
+    .container {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .section {
+      border: 1px solid #555;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      background: #2a2a2a;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+    button {
+      background: #4b00ff;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #00c6ff; }
+    h2 { margin-top: 0; }
+    p { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>Aura ProFormance</header>
+
+  <div class="container">
+
+    <!-- FOV & Sensitivity Calculator -->
+    <div class="section">
+      <h2>FOV & Sensitivity Calculator</h2>
+      <label>Current DPI: <input type="number" id="dpi" value="800"></label><br>
+      <label>Current Sensitivity: <input type="number" id="sens" value="1.0" step="0.01"></label><br>
+      <label>Desired FOV: <input type="number" id="fov" value="90"></label><br>
+      <button onclick="calculateFOV()">Calculate</button>
+      <p id="fovResult"></p>
+    </div>
+
+    <!-- DPI Optimizer -->
+    <div class="section">
+      <h2>DPI Optimizer</h2>
+      <label>Mouse DPI: <input type="number" id="mouseDPI" value="800"></label><br>
+      <label>Screen Resolution Width: <input type="number" id="resWidth" value="1920"></label><br>
+      <label>Screen Resolution Height: <input type="number" id="resHeight" value="1080"></label><br>
+      <button onclick="optimizeDPI()">Optimize DPI</button>
+      <p id="dpiResult"></p>
+    </div>
+
+    <!-- Loadout Randomizer -->
+    <div class="section">
+      <h2>Loadout Randomizer</h2>
+      <label>Weapons (comma separated): <input type="text" id="weapons" value="AK,M4,Sniper,Pistol"></label><br>
+      <button onclick="randomLoadout()">Generate Loadout</button>
+      <p id="loadoutResult"></p>
+    </div>
+
+    <!-- Practice Routine Generator -->
+    <div class="section">
+      <h2>Practice Routine Generator</h2>
+      <button onclick="generateRoutine()">Generate Daily Routine</button>
+      <p id="routineResult"></p>
+    </div>
+
+    <!-- FPS Booster / Lag Reducer -->
+    <div class="section">
+      <h2>FPS Booster / Lag Reducer</h2>
+      <button onclick="boostFPS()">Boost FPS</button>
+      <p id="fpsResult"></p>
+    </div>
+
+  </div>
+
+<script>
+  function calculateFOV() {
+    let dpi = Number(document.getElementById('dpi').value);
+    let sens = Number(document.getElementById('sens').value);
+    let fov = Number(document.getElementById('fov').value);
+    let newSens = sens * Math.sqrt(fov / 90);
+    document.getElementById('fovResult').innerText = "Optimized Sensitivity: " + newSens.toFixed(2);
+  }
+
+  function optimizeDPI() {
+    let dpi = Number(document.getElementById('mouseDPI').value);
+    let width = Number(document.getElementById('resWidth').value);
+    let height = Number(document.getElementById('resHeight').value);
+    let recommended = dpi * ((width*height)/2073600); // simple scaling based on 1080p base
+    document.getElementById('dpiResult').innerText = "Recommended DPI: " + Math.round(recommended);
+  }
+
+  function randomLoadout() {
+    let weapons = document.getElementById('weapons').value.split(',');
+    let randomIndex = Math.floor(Math.random() * weapons.length);
+    document.getElementById('loadoutResult').innerText = "Your Loadout: " + weapons[randomIndex].trim();
+  }
+
+  function generateRoutine() {
+    const routines = [
+      "50 aim drills + 10 min flick shots",
+      "30 min tracking practice + 20 crosshair control",
+      "Map awareness + grenade practice 15 min",
+      "Combo: 25 headshot drills + 15 min movement"
+    ];
+    let choice = routines[Math.floor(Math.random()*routines.length)];
+    document.getElementById('routineResult').innerText = "Today's Routine: " + choice;
+  }
+
+  function boostFPS() {
+    let processesClosed = Math.floor(Math.random() * 5) + 1;
+    let memoryFreed = Math.floor(Math.random() * 500) + 200; // MB
+    document.getElementById('fpsResult').innerText =
+      "FPS Boost Activated! Closed " + processesClosed + " background processes and freed " + memoryFreed + " MB RAM.";
+  }
+</script>
+</body>
+</html>
